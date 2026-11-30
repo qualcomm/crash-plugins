@@ -75,7 +75,7 @@ void DebugImage::cmd_main(void) {
     int opt;
     optind = 0; // reset
 
-    while ((opt = getopt(argcnt, args, "adsi:c:l:p:")) != EOF) {
+    while ((opt = getopt(argcnt, args, "adsqi:c:l:p:")) != EOF) {
         switch(opt) {
             case 'a':
                 // Print memdump info
@@ -93,6 +93,12 @@ void DebugImage::cmd_main(void) {
                 // Print CPU stack traces
                 LOGI("Printing CPU stack traces");
                 print_cpu_stack();
+                return;
+
+            case 'q':
+                // Save QDSS dump data
+                LOGI("Saving QDSS dump data");
+                parse_qdss();
                 return;
 
             case 'i':
@@ -296,12 +302,13 @@ void DebugImage::init_command(void) {
     help_str_list={
         "dbi",                                                    /* command name */
         "dump debug image region information and manage CPU registers",  /* short description */
-        "[-a] [-d] [-s] [-i cpu] [-p pid] [-c cpu -l cmm_file]\n"
+        "[-a] [-d] [-s] [-q] [-i cpu] [-p pid] [-c cpu -l cmm_file]\n"
         "  This command dumps debug image information and manages CPU registers.\n"
         "\n"
         "    -a          display all memdump information\n"
         "    -d          parse CPU context and generate CMM files\n"
         "    -s          print CPU stack traces for all cores\n"
+        "    -q          save QDSS dump data to the qdss directory\n"
         "    -i cpu      print IRQ stack for specified CPU\n"
         "    -p pid      print task stack for specified process ID\n"
         "    -c cpu      specify CPU index for register operations (use with -l)\n"
@@ -316,6 +323,9 @@ void DebugImage::init_command(void) {
         "\n",
         "  Print CPU stack traces for all cores:",
         "    %s> dbi -s",
+        "\n",
+        "  Save QDSS dump data:",
+        "    %s> dbi -q",
         "\n",
         "  Print IRQ stack for specific CPU:",
         "    %s> dbi -i 0",
@@ -446,6 +456,33 @@ void DebugImage::parse_cpu_stack(std::shared_ptr<Dump_entry> entry_ptr){
         }
     }
     parser_ptr->print_stack(entry_ptr);
+}
+
+void DebugImage::parse_qdss() {
+    struct Qdss_item {
+        uint32_t id;
+        const char* file;
+    };
+    static const Qdss_item qdss_items[] = {
+        {DATA_TMC_ETR_REG, "tmc_etr_reg.txt"},
+        {DATA_TMC_ETF_REG, "tmc_etf_reg.txt"},
+        {DATA_TMC_ETF_SWAO_REG, "tmc_etf_swao_reg.txt"},
+        {DATA_TMC_ETR1_REG, "tmc_etr1_reg.txt"},
+    };
+    LOGD("Parsing QDSS dump data");
+    Qdss qdss;
+    int count = 0;
+    for (const auto& entry_ptr : image_list) {
+        for (const auto& item : qdss_items) {
+            if (entry_ptr->id == item.id && qdss.dump_regs(entry_ptr, item.file)) {
+                count++;
+            }
+        }
+    }
+    if (count == 0) {
+        PRINT("No QDSS data found in the dump table\n");
+    }
+    LOGI("Saved %d QDSS files", count);
 }
 
 void DebugImage::parse_cpu_ctx(std::shared_ptr<Dump_entry> entry_ptr){

@@ -1917,6 +1917,26 @@ crash> dbi -c 0 -l /path/to/core0_regs.cmm
 CPU 0 registers loaded from /path/to/core0_regs.cmm
 ```
 
+### dbi -q
+Save QDSS (CoreSight) TMC registers to the qdss directory.
+```
+crash> dbi -q
+Saved TMC registers: /path/to/qdss/tmc_etr_reg.txt
+```
+For example `tmc_etr_reg.txt`:
+```
+RSZ (RAM Size): 40000
+STS (Status Register): 1
+RRD (RAM Read Data Register): 0
+RRP (RAM Read Pointer Register): fff07e00
+RWP (RAM Write Pointer Register): fff07e00
+TRG (Trigger Counter Register): 0
+CTL (Control Register): 1
+RWD (RAM Write Data Register): 0
+MODE (Mode Register): 0
+...
+```
+
 ## ipc
 This command dumps the ipc log.
 
