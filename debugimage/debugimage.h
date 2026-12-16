@@ -21,6 +21,7 @@
 #include "cpu64_ctx_v13.h"
 #include "cpu64_ctx_v14.h"
 #include "cpu64_ctx_v20.h"
+#include "qdss.h"
 #include "coredump/arm/arm64.h"
 
 struct Dump_entry {
@@ -144,6 +145,7 @@ private:
     void parser_debugimage(ulong addr);
     void print_cpu_stack();
     void parse_cpu_ctx();
+    void parse_qdss();
     void parse_cpu_stack(std::shared_ptr<Dump_entry> entry_ptr);
     void parse_cpu_ctx(std::shared_ptr<Dump_entry> entry_ptr);
     void parser_dump_data(std::shared_ptr<Dump_entry> entry_ptr, int depth);

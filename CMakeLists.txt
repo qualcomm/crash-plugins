@@ -115,6 +115,7 @@ list(APPEND PLUGIN_SOURCES
     debugimage/cpu64_ctx_v13.cpp
     debugimage/cpu64_ctx_v14.cpp
     debugimage/cpu64_ctx_v20.cpp
+    debugimage/qdss.cpp
     ipc/ipc.cpp
     regulator/regulator.cpp
     icc/icc.cpp
@@ -320,7 +321,8 @@ add_plugin(dbi
     debugimage/cpu32_ctx.cpp
     debugimage/cpu64_ctx_v13.cpp
     debugimage/cpu64_ctx_v14.cpp
-    debugimage/cpu64_ctx_v20.cpp)
+    debugimage/cpu64_ctx_v20.cpp
+    debugimage/qdss.cpp)
 
 # =================== build IPC log ===================
 add_plugin(ipc
