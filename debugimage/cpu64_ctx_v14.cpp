@@ -93,7 +93,7 @@ void Cpu64_Context_V14::print_stack(std::shared_ptr<Dump_entry> entry_ptr){
     oss << "Core" << std::dec << core << " " << "\n";
     oss << "PC: " << "<" << std::hex << pc << ">: " << to_symbol(pc) << "\n";
     lr = pac_ignore(lr);
-    oss << "LR: " << "<" << std::hex << pc << ">: " << to_symbol(lr) << "\n";
+    oss << "LR: " << "<" << std::hex << lr << ">: " << to_symbol(lr) << "\n";
     PRINT("%s\n", oss.str().c_str());
 #if defined(ARM64)
     struct task_context *tc;
